@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Metro Boutique Connect{% endblock %}</title>
+  <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script>
+    tailwind.config = { theme: { extend: {
+      colors: { porcelain:'#F7F5F8', plum:'#2E1F33', orchid:'#6B4573', mist:'#E6DCEB', gold:'#B8975A' },
+      fontFamily: { display:['Marcellus','serif'], sans:['Figtree','sans-serif'] },
+      keyframes: {
+        rise: { from:{opacity:0, transform:'translateY(18px)'}, to:{opacity:1, transform:'none'} },
+        float: { '0%,100%':{transform:'translateY(0)'}, '50%':{transform:'translateY(-12px)'} }
+      },
+      animation: { rise:'rise .9s ease-out both', float:'float 7s ease-in-out infinite' }
+    }}}
+  </script>
+  <style>@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}</style>
+</head>
+<body class="bg-porcelain text-plum font-sans antialiased min-h-screen flex flex-col">
+  <header class="sticky top-0 z-20 bg-porcelain/85 backdrop-blur border-b border-mist">
+    <nav class="max-w-6xl mx-auto px-6 py-4 flex flex-wrap items-center justify-between gap-3">
+      <a href="{% url 'home' %}" class="font-display text-2xl">Metro Boutique Connect</a>
+      {% with page=request.resolver_match.url_name %}
+      <div class="flex flex-wrap gap-6 text-sm font-medium">
+        <a href="{% url 'home' %}" class="py-1 border-b-2 transition hover:text-orchid {% if page == 'home' %}border-gold{% else %}border-transparent{% endif %}">Home</a>
+        <a href="{% url 'about' %}" class="py-1 border-b-2 transition hover:text-orchid {% if page == 'about' %}border-gold{% else %}border-transparent{% endif %}">About</a>
+        <a href="{% url 'contact' %}" class="py-1 border-b-2 transition hover:text-orchid {% if page == 'contact' %}border-gold{% else %}border-transparent{% endif %}">Contact</a>
+        {% if user.is_authenticated %}
+          <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="py-1 hover:text-orchid">Log out</button></form>
+        {% else %}
+          <a href="{% url 'login' %}" class="px-4 py-1 bg-orchid text-white rounded-full hover:opacity-90 transition duration-300"> Log in</a>
+          <a href="{% url 'register' %}" class="px-3 py-1 bg-orchid text-white rounded-full hover:opacity-90 transition duration-300">Register</a>
+        {% endif %}
+      </div>
+      {% endwith %}
+    </nav>
+  </header>
+
+  <main class="flex-1">
+    {% if messages %}
+      <div class="max-w-6xl mx-auto px-6 pt-4">
+        {% for message in messages %}
+          <p role="status" class="animate-rise rounded-lg bg-mist px-4 py-3">{{ message }}</p>
+        {% endfor %}
+      </div>
+    {% endif %}
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="bg-plum text-mist mt-20">
+    <div class="max-w-6xl mx-auto px-6 py-10 flex flex-wrap justify-between gap-4">
+      <p class="font-display text-xl text-white">Metro Boutique Connect</p>
+      <p class="text-sm">&copy; {% now "Y" %} Metro Boutique Connect. All rights reserved.</p>
+    </div>
+  </footer>
+</body>
+</html>

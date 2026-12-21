@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Home | Metro Boutique Connect{% endblock %}
+
+{% block content %}
+<section class="max-w-6xl mx-auto px-6 py-16 md:py-24 grid md:grid-cols-2 gap-12 items-center">
+  <div class="animate-rise">
+    <h1 class="font-display text-5xl md:text-6xl leading-tight">Dress for every side of you</h1>
+    <p class="mt-6 text-lg text-plum/75 max-w-md">Costumes, wigs, lingerie, shoes and accessories. Pick your size and colour, order online and follow it to your door.</p>
+    <div class="mt-8 flex flex-wrap gap-4">
+      <a href="#collections" class="rounded-full bg-plum text-white px-7 py-3 transition hover:bg-orchid hover:-translate-y-0.5">Browse collections</a>
+      <a href="{% url 'about' %}" class="rounded-full border border-plum/30 px-7 py-3 transition hover:border-gold">About our store</a>
+    </div>
+  </div>
+  <!-- Fitting-room arches: swap the gradients for product photos -->
+  <div class="grid grid-cols-3 gap-4 h-80 md:h-[26rem] items-end" aria-hidden="true">
+    <div class="h-4/5 rounded-t-full bg-gradient-to-b from-mist to-orchid/60 animate-float"></div>
+    <div class="h-full rounded-t-full bg-gradient-to-b from-orchid to-plum ring-1 ring-gold ring-offset-8 ring-offset-porcelain animate-float [animation-delay:1.2s]"></div>
+    <div class="h-3/4 rounded-t-full bg-gradient-to-b from-gold/40 to-mist animate-float [animation-delay:2.4s]"></div>
+  </div>
+</section>
+
+<section id="collections" class="max-w-6xl mx-auto px-6 py-12 scroll-mt-20">
+  <h2 class="font-display text-3xl mb-8">Shop by collection</h2>
+  <div class="border-t border-mist">
+    <a href="#" class="group flex justify-between items-center border-b border-mist py-6 px-2 transition-all duration-300 hover:bg-mist/50 hover:px-6"><span class="font-display text-3xl">Costumes</span><span class="text-plum/70 group-hover:text-plum">Party, theatre and festive looks</span></a>
+    <a href="#" class="group flex justify-between items-center border-b border-mist py-6 px-2 transition-all duration-300 hover:bg-mist/50 hover:px-6"><span class="font-display text-3xl">Wigs</span><span class="text-plum/70 group-hover:text-plum">Natural shades and bold colours</span></a>
+    <a href="#" class="group flex justify-between items-center border-b border-mist py-6 px-2 transition-all duration-300 hover:bg-mist/50 hover:px-6"><span class="font-display text-3xl">Lingerie</span><span class="text-plum/70 group-hover:text-plum">Comfortable everyday and occasion sets</span></a>
+    <a href="#" class="group flex justify-between items-center border-b border-mist py-6 px-2 transition-all duration-300 hover:bg-mist/50 hover:px-6"><span class="font-display text-3xl">Accessories</span><span class="text-plum/70 group-hover:text-plum">The finishing details</span></a>
+    <a href="#" class="group flex justify-between items-center border-b border-mist py-6 px-2 transition-all duration-300 hover:bg-mist/50 hover:px-6"><span class="font-display text-3xl">Shoes</span><span class="text-plum/70 group-hover:text-plum">Heels, boots and flats</span></a>
+  </div>
+</section>
+
+<section class="max-w-6xl mx-auto px-6 py-12">
+  <h2 class="font-display text-3xl mb-8">How ordering works</h2>
+  <ol class="grid md:grid-cols-3 gap-8 list-decimal list-inside marker:text-gold marker:font-display marker:text-2xl">
+    <li class="border-t-2 border-gold/50 pt-4">Choose your item and variant, such as size or colour.</li>
+    <li class="border-t-2 border-gold/50 pt-4">Place your order.</li>
+    <li class="border-t-2 border-gold/50 pt-4">Track your purchase until it arrives.</li>
+  </ol>
+</section>
+{% endblock %}

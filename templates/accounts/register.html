@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Register | Metro Boutique Connect{% endblock %}
+
+{% block content %}
+<section class="max-w-md mx-auto px-6 py-16 animate-rise">
+  <form method="post" action="{% url 'register' %}" class="bg-white border border-mist rounded-t-[8rem] rounded-b-2xl px-8 pt-16 pb-8 space-y-5 shadow-xl shadow-orchid/10">
+    {% csrf_token %}
+    <h1 class="font-display text-4xl text-center">Create your account</h1>
+    {% if error %}
+      <p role="alert" class="rounded-lg bg-red-50 text-red-800 px-4 py-3">{{ error }}</p>
+    {% endif %}
+    <label class="block font-medium">Username
+      <input type="text" name="username" value="{{ username }}" maxlength="150" class="mt-1 w-full rounded-lg border border-mist px-4 py-3 outline-none transition focus:border-orchid focus:ring-4 focus:ring-mist">
+    </label>
+    <label class="block font-medium">Email
+      <input type="text" name="email" value="{{ email }}" class="mt-1 w-full rounded-lg border border-mist px-4 py-3 outline-none transition focus:border-orchid focus:ring-4 focus:ring-mist">
+    </label>
+    <label class="block font-medium">Password
+      <input type="password" name="password1" minlength="8" class="mt-1 w-full rounded-lg border border-mist px-4 py-3 outline-none transition focus:border-orchid focus:ring-4 focus:ring-mist">
+    </label>
+    <label class="block font-medium">Confirm password
+      <input type="password" name="password2" minlength="8" class="mt-1 w-full rounded-lg border border-mist px-4 py-3 outline-none transition focus:border-orchid focus:ring-4 focus:ring-mist">
+    </label>
+    <button type="submit" class="w-full rounded-full bg-plum text-white py-3 transition hover:bg-orchid active:scale-95">Create account</button>
+    <p class="text-center text-sm">Already registered? <a href="{% url 'login' %}" class="font-semibold underline decoration-gold underline-offset-4">Log in</a></p>
+  </form>
+</section>
+{% endblock %}
