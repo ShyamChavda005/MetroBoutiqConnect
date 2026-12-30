@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}{{ category.name }} | Metro Boutique Connect{% endblock %}
+
+{% block content %}
+<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-12">
+  <nav aria-label="Breadcrumb" class="text-xs uppercase tracking-wider text-plum/60 mb-6 flex flex-wrap gap-2">
+    <a href="{% url 'home' %}" class="hover:text-plum transition">Home</a>
+    <span aria-hidden="true">/</span>
+    <a href="{% url 'categories_index' %}" class="hover:text-plum transition">Categories</a>
+    <span aria-hidden="true">/</span>
+    <span class="text-plum font-semibold">{{ category.name }}</span>
+  </nav>
+
+  <div class="grid md:grid-cols-2 gap-10 items-center bg-white rounded-3xl border border-mist overflow-hidden">
+    <div class="p-8 sm:p-12 animate-rise">
+      <p class="text-xs uppercase tracking-[0.22em] text-orchid font-semibold">{{ category.tagline }}</p>
+      <h1 class="mt-3 font-display text-4xl sm:text-5xl">{{ category.name }}</h1>
+      <p class="mt-5 text-plum/75 leading-relaxed">{{ category.description }}</p>
+      <ul class="mt-6 space-y-2 text-sm text-plum/80">
+        {% for point in category.highlights %}
+          <li class="flex items-start gap-2.5">
+            <span class="mt-1.5 h-2 w-2 rounded-full bg-gold shrink-0" aria-hidden="true"></span>
+            <span>{{ point }}</span>
+          </li>
+        {% endfor %}
+      </ul>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a href="#category-items" class="rounded-full bg-plum text-white px-6 py-2.5 text-sm font-medium hover:bg-orchid transition">Explore {{ category.name }}</a>
+        <a href="{% url 'products_index' %}" class="rounded-full border border-plum/25 px-6 py-2.5 text-sm font-medium hover:border-gold transition">All products</a>
+      </div>
+    </div>
+    <div class="bg-mist/25 aspect-[5/6] md:aspect-auto md:h-full">
+      <img src="{% static category.image %}" alt="{{ category.name }} collection" class="w-full h-full object-cover">
+    </div>
+  </div>
+</section>
+
+<section id="category-items" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 scroll-mt-24">
+  <div class="flex flex-wrap items-end justify-between gap-4 mb-8">
+    <div>
+      <h2 class="font-display text-3xl">{{ category.name }} catalogue</h2>
+      <p class="mt-1 text-sm text-plum/65">{{ products|length }} curated item{{ products|length|pluralize }} available to preview.</p>
+    </div>
+    <a href="{% url 'register' %}" class="text-sm font-medium text-orchid hover:text-plum transition">Register to save favourites &rarr;</a>
+  </div>
+
+  <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+    {% for product in products %}
+      {% include "includes/product_card.html" with product=product %}
+    {% empty %}
+      <p class="text-plum/70">No items are listed in this category yet. Check back soon.</p>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-6">
+  <h2 class="font-display text-2xl mb-5">Explore more collections</h2>
+  <div class="flex flex-wrap gap-3">
+    {% for other in other_categories %}
+      <a href="{% url other.url_name %}" class="rounded-full border border-mist bg-white px-5 py-2 text-sm font-medium hover:border-orchid hover:text-orchid transition">{{ other.name }}</a>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

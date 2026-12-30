@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block title %}Store Information | Metro Boutique Connect{% endblock %}
+
+{% block content %}
+<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 lg:py-16">
+  <div class="max-w-2xl animate-rise">
+    <p class="text-xs uppercase tracking-[0.2em] text-orchid font-semibold mb-3">Visitor Guide</p>
+    <h1 class="font-display text-4xl sm:text-5xl">Store information</h1>
+    <p class="mt-5 text-lg text-plum/75">Everything you need to know about visiting Metro Boutique Connect, shipping timelines, exchanges, and garment care.</p>
+  </div>
+
+  <div class="mt-12 grid md:grid-cols-2 gap-6">
+    <article class="bg-white rounded-2xl border border-mist p-7">
+      <h2 class="font-display text-2xl">Boutique Hours &amp; Location</h2>
+      <p class="mt-3 text-sm text-plum/75 leading-relaxed">B12, Sector 20, Ahmedabad, Gujarat, India</p>
+      <dl class="mt-4 space-y-2 text-sm">
+        <div class="flex justify-between border-b border-mist/70 pb-2"><dt class="text-plum/70">Monday – Friday</dt><dd class="font-medium">10:30 AM – 8:00 PM</dd></div>
+        <div class="flex justify-between border-b border-mist/70 pb-2"><dt class="text-plum/70">Saturday</dt><dd class="font-medium">10:30 AM – 8:30 PM</dd></div>
+        <div class="flex justify-between pb-1"><dt class="text-plum/70">Sunday</dt><dd class="font-medium">Closed (Online browsing open)</dd></div>
+      </dl>
+    </article>
+
+    <article class="bg-white rounded-2xl border border-mist p-7">
+      <h2 class="font-display text-2xl">Shipping &amp; Packaging</h2>
+      <ul class="mt-3 space-y-2.5 text-sm text-plum/75 list-disc list-inside">
+        <li>Orders dispatch within 1–2 business days from Ahmedabad.</li>
+        <li>Standard delivery takes 3–5 business days across India.</li>
+        <li>Discreet, unbranded outer packaging is used for lingerie and wigs.</li>
+        <li>In-store pickup is available during boutique opening hours.</li>
+      </ul>
+    </article>
+
+    <article class="bg-white rounded-2xl border border-mist p-7">
+      <h2 class="font-display text-2xl">Returns &amp; Exchanges</h2>
+      <ul class="mt-3 space-y-2.5 text-sm text-plum/75 list-disc list-inside">
+        <li>Unworn costumes, shoes, and accessories with tags may be exchanged within 7 days.</li>
+        <li>For hygiene reasons, wigs and lingerie must remain sealed and unused for returns.</li>
+        <li>Reach out through our contact form with your order number for quick support.</li>
+      </ul>
+    </article>
+
+    <article class="bg-white rounded-2xl border border-mist p-7">
+      <h2 class="font-display text-2xl">Sizing &amp; Care Support</h2>
+      <ul class="mt-3 space-y-2.5 text-sm text-plum/75 list-disc list-inside">
+        <li>Each product detail page lists available sizes, colours, and care guidance.</li>
+        <li>Our team can double-check garment measurements before you place an order.</li>
+        <li>Create a customer account to prepare for saved wishlists and order tracking.</li>
+      </ul>
+    </article>
+  </div>
+
+  <div class="mt-12 rounded-3xl bg-plum text-mist p-8 sm:p-10 flex flex-wrap items-center justify-between gap-6">
+    <div>
+      <h2 class="font-display text-3xl text-white">Ready to explore our storefront?</h2>
+      <p class="mt-2 text-mist/80 max-w-xl">Browse our curated collections or register an account for future checkout and order tracking.</p>
+    </div>
+    <div class="flex flex-wrap gap-3">
+      <a href="{% url 'products_index' %}" class="rounded-full bg-white text-plum px-6 py-3 text-sm font-medium hover:bg-mist transition">Browse catalogue</a>
+      <a href="{% url 'contact' %}" class="rounded-full border border-mist/40 px-6 py-3 text-sm font-medium text-white hover:border-gold transition">Contact us</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

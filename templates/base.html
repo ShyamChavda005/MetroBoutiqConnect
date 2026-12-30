@@ -1,63 +1,253 @@
 {% load static %}
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% block title %}Metro Boutique Connect{% endblock %}</title>
-  <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%239333EA'/%3E%3Cpath d='M17 25h30l-3 27H20z' fill='white'/%3E%3Cpath d='M25 27v-7a7 7 0 0 1 14 0v7' fill='none' stroke='white' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+  <!-- <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet"> -->
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script>
-    tailwind.config = { theme: { extend: {
-      colors: { porcelain:'#F7F5F8', plum:'#2E1F33', orchid:'#6B4573', mist:'#E6DCEB', gold:'#B8975A' },
-      fontFamily: { display:['Marcellus','serif'], sans:['Figtree','sans-serif'] },
-      keyframes: {
-        rise: { from:{opacity:0, transform:'translateY(18px)'}, to:{opacity:1, transform:'none'} },
-        float: { '0%,100%':{transform:'translateY(0)'}, '50%':{transform:'translateY(-12px)'} }
-      },
-      animation: { rise:'rise .9s ease-out both', float:'float 7s ease-in-out infinite' }
-    }}}
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: { porcelain: '#F7F5F8', plum: '#2E1F33', orchid: '#6B4573', mist: '#E6DCEB', gold: '#B8975A' },
+          fontFamily: { display: ['Marcellus', 'serif'], sans: ['Figtree', 'sans-serif'] },
+          keyframes: {
+            rise: { from: { opacity: 0, transform: 'translateY(18px)' }, to: { opacity: 1, transform: 'none' } },
+            float: { '0%,100%': { transform: 'translateY(0)' }, '50%': { transform: 'translateY(-10px)' } }
+          },
+          animation: { rise: 'rise .7s ease-out both', float: 'float 7s ease-in-out infinite' }
+        }
+      }
+    }
   </script>
-  <style>@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}</style>
   <link rel="stylesheet" href="{% static 'css/style.css' %}">
 </head>
-<body class="bg-porcelain text-plum font-sans antialiased min-h-screen flex flex-col">
-  <header class="sticky top-0 z-20 bg-porcelain/85 backdrop-blur border-b border-mist">
-    <nav class="max-w-6xl mx-auto px-6 py-4 flex flex-wrap items-center justify-between gap-3">
-      <a href="{% url 'home' %}" class="font-display text-2xl">Metro Boutique Connect</a>
-      {% with page=request.resolver_match.url_name %}
-      <div class="flex flex-wrap gap-6 text-sm font-medium">
-        <a href="{% url 'home' %}" class="py-1 border-b-2 transition hover:text-orchid {% if page == 'home' %}border-gold{% else %}border-transparent{% endif %}">Home</a>
-        <a href="{% url 'about' %}" class="py-1 border-b-2 transition hover:text-orchid {% if page == 'about' %}border-gold{% else %}border-transparent{% endif %}">About</a>
-        <a href="{% url 'contact' %}" class="py-1 border-b-2 transition hover:text-orchid {% if page == 'contact' %}border-gold{% else %}border-transparent{% endif %}">Contact</a>
-        {% if user.is_authenticated %}
-          <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="py-1 hover:text-orchid">Log out</button></form>
-        {% else %}
-          <a href="{% url 'login' %}" class="px-4 py-1 bg-orchid text-white rounded-full hover:opacity-90 transition duration-300"> Log in</a>
-          <a href="{% url 'register' %}" class="px-3 py-1 bg-orchid text-white rounded-full hover:opacity-90 transition duration-300">Register</a>
-        {% endif %}
+
+<body class="bg-porcelain text-plum font-sans antialiased min-h-screen flex flex-col overflow-x-hidden">
+  <header class="sticky top-0 z-30 bg-porcelain/95 backdrop-blur border-b border-mist">
+    {% with page=request.resolver_match.url_name %}
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Top row: brand, desktop search, account actions / mobile toggle -->
+      <div class="h-14 sm:h-16 flex items-center justify-between gap-4">
+        <a href="{% url 'home' %}"
+          class="font-display text-lg sm:text-xl lg:text-2xl tracking-wide whitespace-nowrap shrink-0 hover:text-orchid transition">Metro
+          Boutique Connect</a>
+
+        <!-- Laptop/desktop search bar -->
+        <form method="get" action="{% url 'search' %}" role="search"
+          class="hidden lg:flex flex-1 max-w-md items-center bg-white border border-mist rounded-full pl-4 pr-1.5 py-1 focus-within:border-orchid focus-within:ring-2 focus-within:ring-mist transition">
+          <label for="header-search" class="sr-only">Search products</label>
+          <input id="header-search" type="search" name="q" value="{{ request.GET.q|default:'' }}"
+            placeholder="Search costumes, wigs, shoes..."
+            class="w-full min-w-0 bg-transparent text-sm outline-none placeholder:text-plum/45">
+          <button type="submit"
+            class="ml-2 shrink-0 rounded-full bg-plum text-white text-xs font-medium px-4 py-1.5 hover:bg-orchid transition whitespace-nowrap">Search</button>
+        </form>
+
+        <!-- Laptop/desktop account actions -->
+        <div class="hidden lg:flex items-center gap-2.5 shrink-0">
+          {% if user.is_authenticated %}
+          <form method="post" action="{% url 'logout' %}">
+            {% csrf_token %}
+            <button type="submit"
+              class="px-4 py-1.5 border border-plum/25 rounded-full text-sm font-medium whitespace-nowrap hover:border-orchid hover:text-orchid transition">Log
+              out</button>
+          </form>
+          {% else %}
+          <a href="{% url 'login' %}"
+            class="px-4 py-1.5 border border-plum/25 rounded-full text-sm font-medium whitespace-nowrap hover:border-orchid hover:text-orchid transition">Log
+            in</a>
+          <a href="{% url 'register' %}"
+            class="px-4 py-1.5 bg-orchid text-white rounded-full text-sm font-medium whitespace-nowrap hover:opacity-90 transition">Register</a>
+          {% endif %}
+        </div>
+
+        <!-- Mobile/tablet menu toggle -->
+        <button id="mobile-menu-button" type="button" aria-expanded="false" aria-controls="mobile-menu"
+          class="lg:hidden inline-flex items-center gap-1.5 shrink-0 rounded-full border border-mist bg-white px-3.5 py-1.5 text-sm font-medium hover:border-orchid transition">
+          <svg id="menu-icon-open" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2"
+            viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+          <svg id="menu-icon-close" class="w-4 h-4 hidden" fill="none" stroke="currentColor" stroke-width="2"
+            viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6L6 18" />
+          </svg>
+          <span>Menu</span>
+        </button>
       </div>
-      {% endwith %}
-    </nav>
+
+      <!-- Laptop/desktop navigation row: categories on left, store pages on right -->
+      <nav aria-label="Fashion categories and site navigation"
+        class="hidden lg:flex items-center justify-between gap-6 h-11 border-t border-mist/80 text-sm">
+        <div class="flex items-center gap-5 xl:gap-6">
+          <a href="{% url 'costumes' %}"
+            class="py-2 whitespace-nowrap border-b-2 transition hover:text-orchid {% if page == 'costumes' or category.slug == 'costumes' %}border-gold text-plum font-semibold{% else %}border-transparent text-plum/80 font-medium{% endif %}">Costumes</a>
+          <a href="{% url 'wigs' %}"
+            class="py-2 whitespace-nowrap border-b-2 transition hover:text-orchid {% if page == 'wigs' or category.slug == 'wigs' %}border-gold text-plum font-semibold{% else %}border-transparent text-plum/80 font-medium{% endif %}">Wigs</a>
+          <a href="{% url 'lingerie' %}"
+            class="py-2 whitespace-nowrap border-b-2 transition hover:text-orchid {% if page == 'lingerie' or category.slug == 'lingerie' %}border-gold text-plum font-semibold{% else %}border-transparent text-plum/80 font-medium{% endif %}">Lingerie</a>
+          <a href="{% url 'accessories' %}"
+            class="py-2 whitespace-nowrap border-b-2 transition hover:text-orchid {% if page == 'accessories' or category.slug == 'accessories' %}border-gold text-plum font-semibold{% else %}border-transparent text-plum/80 font-medium{% endif %}">Accessories</a>
+          <a href="{% url 'shoes' %}"
+            class="py-2 whitespace-nowrap border-b-2 transition hover:text-orchid {% if page == 'shoes' or category.slug == 'shoes' %}border-gold text-plum font-semibold{% else %}border-transparent text-plum/80 font-medium{% endif %}">Shoes</a>
+          <a href="{% url 'categories_index' %}"
+            class="py-2 whitespace-nowrap border-b-2 transition hover:text-orchid {% if page == 'categories_index' %}border-gold text-plum font-semibold{% else %}border-transparent text-plum/65 font-medium{% endif %}">All
+            Categories</a>
+        </div>
+
+        <div class="flex items-center gap-5 xl:gap-6">
+          <a href="{% url 'home' %}"
+            class="py-2 whitespace-nowrap border-b-2 transition hover:text-orchid {% if page == 'home' %}border-gold text-plum font-semibold{% else %}border-transparent text-plum/80 font-medium{% endif %}">Home</a>
+          <a href="{% url 'products_index' %}"
+            class="py-2 whitespace-nowrap border-b-2 transition hover:text-orchid {% if page == 'products_index' or page == 'product_detail' %}border-gold text-plum font-semibold{% else %}border-transparent text-plum/80 font-medium{% endif %}">Catalogue</a>
+          <a href="{% url 'about' %}"
+            class="py-2 whitespace-nowrap border-b-2 transition hover:text-orchid {% if page == 'about' %}border-gold text-plum font-semibold{% else %}border-transparent text-plum/80 font-medium{% endif %}">About</a>
+          <a href="{% url 'store_info' %}"
+            class="py-2 whitespace-nowrap border-b-2 transition hover:text-orchid {% if page == 'store_info' %}border-gold text-plum font-semibold{% else %}border-transparent text-plum/80 font-medium{% endif %}">Store
+            Info</a>
+          <a href="{% url 'contact' %}"
+            class="py-2 whitespace-nowrap border-b-2 transition hover:text-orchid {% if page == 'contact' %}border-gold text-plum font-semibold{% else %}border-transparent text-plum/80 font-medium{% endif %}">Contact</a>
+        </div>
+      </nav>
+
+      <!-- Mobile/tablet compact search strip (always reachable without opening menu) -->
+      <div class="lg:hidden pb-3">
+        <form method="get" action="{% url 'search' %}" role="search"
+          class="flex items-center bg-white border border-mist rounded-full pl-3.5 pr-1.5 py-1 focus-within:border-orchid focus-within:ring-2 focus-within:ring-mist transition">
+          <label for="mobile-search" class="sr-only">Search products</label>
+          <input id="mobile-search" type="search" name="q" value="{{ request.GET.q|default:'' }}"
+            placeholder="Search costumes, wigs, shoes..."
+            class="w-full min-w-0 bg-transparent text-sm outline-none placeholder:text-plum/45">
+          <button type="submit"
+            class="ml-2 shrink-0 rounded-full bg-plum text-white text-xs font-medium px-3.5 py-1.5 hover:bg-orchid transition whitespace-nowrap">Search</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Mobile/tablet slide-down menu -->
+    <div id="mobile-menu" class="hidden lg:hidden border-t border-mist bg-white shadow-lg shadow-orchid/10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 space-y-4">
+        <div>
+          <p class="px-2 mb-2 text-[11px] uppercase tracking-widest text-plum/55 font-semibold">Pages</p>
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 text-sm font-medium">
+            <a href="{% url 'home' %}"
+              class="rounded-xl px-3 py-2.5 transition {% if page == 'home' %}bg-mist text-plum font-semibold{% else %}hover:bg-mist/50{% endif %}">Home</a>
+            <a href="{% url 'products_index' %}"
+              class="rounded-xl px-3 py-2.5 transition {% if page == 'products_index' or page == 'product_detail' %}bg-mist text-plum font-semibold{% else %}hover:bg-mist/50{% endif %}">Catalogue</a>
+            <a href="{% url 'categories_index' %}"
+              class="rounded-xl px-3 py-2.5 transition {% if page == 'categories_index' %}bg-mist text-plum font-semibold{% else %}hover:bg-mist/50{% endif %}">All
+              Categories</a>
+            <a href="{% url 'about' %}"
+              class="rounded-xl px-3 py-2.5 transition {% if page == 'about' %}bg-mist text-plum font-semibold{% else %}hover:bg-mist/50{% endif %}">About</a>
+            <a href="{% url 'store_info' %}"
+              class="rounded-xl px-3 py-2.5 transition {% if page == 'store_info' %}bg-mist text-plum font-semibold{% else %}hover:bg-mist/50{% endif %}">Store
+              Info</a>
+            <a href="{% url 'contact' %}"
+              class="rounded-xl px-3 py-2.5 transition {% if page == 'contact' %}bg-mist text-plum font-semibold{% else %}hover:bg-mist/50{% endif %}">Contact</a>
+          </div>
+        </div>
+
+        <div class="border-t border-mist pt-3">
+          <p class="px-2 mb-2 text-[11px] uppercase tracking-widest text-plum/55 font-semibold">Categories</p>
+          <div class="flex flex-wrap gap-2">
+            <a href="{% url 'costumes' %}"
+              class="rounded-full border px-4 py-1.5 text-sm font-medium transition {% if page == 'costumes' or category.slug == 'costumes' %}border-gold bg-mist text-plum{% else %}border-mist bg-porcelain hover:border-orchid{% endif %}">Costumes</a>
+            <a href="{% url 'wigs' %}"
+              class="rounded-full border px-4 py-1.5 text-sm font-medium transition {% if page == 'wigs' or category.slug == 'wigs' %}border-gold bg-mist text-plum{% else %}border-mist bg-porcelain hover:border-orchid{% endif %}">Wigs</a>
+            <a href="{% url 'lingerie' %}"
+              class="rounded-full border px-4 py-1.5 text-sm font-medium transition {% if page == 'lingerie' or category.slug == 'lingerie' %}border-gold bg-mist text-plum{% else %}border-mist bg-porcelain hover:border-orchid{% endif %}">Lingerie</a>
+            <a href="{% url 'accessories' %}"
+              class="rounded-full border px-4 py-1.5 text-sm font-medium transition {% if page == 'accessories' or category.slug == 'accessories' %}border-gold bg-mist text-plum{% else %}border-mist bg-porcelain hover:border-orchid{% endif %}">Accessories</a>
+            <a href="{% url 'shoes' %}"
+              class="rounded-full border px-4 py-1.5 text-sm font-medium transition {% if page == 'shoes' or category.slug == 'shoes' %}border-gold bg-mist text-plum{% else %}border-mist bg-porcelain hover:border-orchid{% endif %}">Shoes</a>
+          </div>
+        </div>
+
+        <div class="border-t border-mist pt-3 flex flex-wrap gap-3">
+          {% if user.is_authenticated %}
+          <form method="post" action="{% url 'logout' %}">
+            {% csrf_token %}
+            <button type="submit"
+              class="px-6 py-2.5 border border-plum/25 rounded-full text-sm font-medium hover:border-orchid transition">Log
+              out</button>
+          </form>
+          {% else %}
+          <a href="{% url 'login' %}"
+            class="flex-1 sm:flex-none text-center px-6 py-2.5 border border-plum/25 rounded-full text-sm font-medium hover:border-orchid transition">Log
+            in</a>
+          <a href="{% url 'register' %}"
+            class="flex-1 sm:flex-none text-center px-6 py-2.5 bg-orchid text-white rounded-full text-sm font-medium hover:opacity-90 transition">Register</a>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+    {% endwith %}
   </header>
 
   <main class="flex-1">
     {% if messages %}
-      <div class="max-w-6xl mx-auto px-6 pt-4">
-        {% for message in messages %}
-          <p role="status" class="animate-rise rounded-lg bg-mist px-4 py-3">{{ message }}</p>
-        {% endfor %}
-      </div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-5 space-y-2">
+      {% for message in messages %}
+      <p role="status" class="animate-rise rounded-xl border border-gold/40 bg-mist/70 px-4 py-3 text-sm font-medium">{{
+        message }}</p>
+      {% endfor %}
+    </div>
     {% endif %}
     {% block content %}{% endblock %}
   </main>
 
-  <footer class="bg-plum text-mist mt-20">
-    <div class="max-w-6xl mx-auto px-6 py-10 flex flex-wrap justify-between gap-4">
-      <p class="font-display text-xl text-white">Metro Boutique Connect</p>
-      <p class="text-sm">&copy; {% now "Y" %} Metro Boutique Connect. All rights reserved.</p>
+  <footer class="bg-plum text-mist mt-16 lg:mt-20">
+    <div
+      class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-10">
+      <div>
+        <p class="font-display text-2xl text-white">Metro Boutique Connect</p>
+        <p class="mt-3 text-sm text-mist/80 leading-relaxed max-w-xs">Curated costumes, wigs, lingerie, accessories, and
+          shoes for every occasion.</p>
+      </div>
+      <div>
+        <h2 class="text-xs uppercase tracking-widest text-gold font-semibold mb-3">Shop</h2>
+        <ul class="space-y-2 text-sm text-mist/85">
+          <li><a href="{% url 'products_index' %}" class="hover:text-white transition">Full Catalogue</a></li>
+          <li><a href="{% url 'costumes' %}" class="hover:text-white transition">Costumes</a></li>
+          <li><a href="{% url 'wigs' %}" class="hover:text-white transition">Wigs</a></li>
+          <li><a href="{% url 'lingerie' %}" class="hover:text-white transition">Lingerie</a></li>
+          <li><a href="{% url 'accessories' %}" class="hover:text-white transition">Accessories</a></li>
+          <li><a href="{% url 'shoes' %}" class="hover:text-white transition">Shoes</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="text-xs uppercase tracking-widest text-gold font-semibold mb-3">Store &amp; Account</h2>
+        <ul class="space-y-2 text-sm text-mist/85">
+          <li><a href="{% url 'about' %}" class="hover:text-white transition">About Us</a></li>
+          <li><a href="{% url 'store_info' %}" class="hover:text-white transition">Store Information</a></li>
+          <li><a href="{% url 'contact' %}" class="hover:text-white transition">Contact Us</a></li>
+          <li><a href="{% url 'register' %}" class="hover:text-white transition">Create Account</a></li>
+          <li><a href="{% url 'login' %}" class="hover:text-white transition">Customer Login</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="text-xs uppercase tracking-widest text-gold font-semibold mb-3">Visit Us</h2>
+        <p class="text-sm text-mist/85 leading-relaxed">B12, Sector 20, Ahmedabad, Gujarat, India</p>
+        <p class="mt-2 text-sm text-mist/85">Mon – Sat: 10:30 AM – 8:00 PM</p>
+        <p class="mt-2 text-sm text-mist/85 break-all">metroboutiquesupport@gmail.com</p>
+      </div>
+    </div>
+    <div class="border-t border-white/10">
+      <div
+        class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-xs text-mist/70">
+        <p>&copy; {% now "Y" %} Metro Boutique Connect. All rights reserved.</p>
+        <p>Fashion Retail Storefront</p>
+      </div>
     </div>
   </footer>
+
   <script src="{% static 'js/script.js' %}"></script>
 </body>
+
 </html>

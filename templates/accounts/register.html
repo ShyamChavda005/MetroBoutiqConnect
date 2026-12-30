@@ -2,8 +2,8 @@
 {% block title %}Register | Metro Boutique Connect{% endblock %}
 
 {% block content %}
-<section class="max-w-md mx-auto px-6 py-16 animate-rise">
-  <form method="post" action="{% url 'register' %}" class="bg-white border border-mist rounded-t-[8rem] rounded-b-2xl px-8 pt-16 pb-8 space-y-5 shadow-xl shadow-orchid/10">
+<section class="max-w-md mx-auto px-4 sm:px-6 py-10 sm:py-16 animate-rise">
+  <form method="post" action="{% url 'register' %}" class="bg-white border border-mist rounded-t-[5rem] sm:rounded-t-[8rem] rounded-b-2xl px-6 sm:px-8 pt-12 sm:pt-16 pb-8 space-y-5 shadow-xl shadow-orchid/10">
     {% csrf_token %}
     <h1 class="font-display text-4xl text-center">Create your account</h1>
     {% if error %}

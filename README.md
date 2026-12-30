@@ -1,126 +1,64 @@
-# Metro Boutique Connect
+# WEEK 2 – Public Website and Fashion Storefront
 
 GitHub Repository: https://github.com/ShyamChavda005/MetroBoutiqConnect.git
 
-Metro Boutique Connect is a Django-based fashion boutique web application for browsing fashion collections—costumes, wigs, lingerie, accessories, and shoes—with a responsive storefront layout and modular apps prepared for future e-commerce features.
+Metro Boutique Connect is a responsive Django fashion storefront built with template inheritance, dedicated public views, category listings, product detail pages, search, and a validated contact form.
 
-## Features
+## Week 2 Features
 
-- **Responsive Storefront:** Two-row desktop/laptop navigation bar, compact mobile search strip, accessible slide-down mobile menu, and multi-column footer.
-- **Public & Category Pages:** Home, About, Store Information, Contact, and dedicated pages for Costumes, Wigs, Lingerie, Accessories, and Shoes.
-- **Catalogue, Product Details & Search:** Categories overview, category listings, full product catalogue with filtering, product detail pages (pricing, sizes, colours, care notes, availability, related items), and product search with empty/no-results states.
-- **Accounts:** Login, registration, and POST-only logout routes.
-- **Contact Form Validation:** Server-side validation with whitespace trimming, email validation, numeric-name check, preserved inputs on error, and success confirmation message.
-- **Modular App Structure:** Organized under `apps/` with catalog modules grouped under `apps/catalog/` and a dedicated `administration` app separate from Django's built-in `/admin/`.
-- **Environment & Media Setup:** Uses `.env` (`SECRET_KEY`, `DEBUG`), SQLite, static studio photography in `static/images/`, and media serving when `DEBUG=True`.
+- **Responsive Storefront Layout (`templates/base.html`)**
+  - Header with brand mark, primary navigation, product search bar, account links (`Log in`, `Register`, `Log out`), and category navigation strip
+  - Collapsible mobile menu drawer (`static/js/script.js`)
+  - Multi-column footer with shop, store, account, and visit links
+- **Public & Category Pages**
+  - Home, About, Store Information, and Contact pages
+  - Dedicated pages for Costumes, Wigs, Lingerie, Accessories, and Shoes
+- **Product Catalogue & Search**
+  - Categories overview (`/categories/`) and category listing pages (`/categories/<slug>/`)
+  - Full product catalogue (`/products/`) with category filtering and search query support
+  - Product detail pages (`/products/<slug>/`) showing images, pricing, sizes, colours, care notes, availability, and related items
+  - Dedicated search page (`/search/?q=...`) with empty-query and no-results handling
+- **Contact Form Validation**
+  - Handled directly in `apps/core/views.py` with whitespace trimming, numeric name rejection, email validation, minimum message length, preserved inputs on error, and success confirmation message
 
-## Project Structure
+## Week 2 Routes
 
-```text
-MetroBoutique/
-|-- apps/
-|   |-- accounts/
-|   |-- administration/
-|   |-- cart/
-|   |-- catalog/
-|   |   |-- data.py
-|   |   |-- categories/
-|   |   |-- inventory/
-|   |   |-- products/
-|   |   `-- variants/
-|   |-- core/
-|   |-- orders/
-|   |-- promotions/
-|   `-- wishlist/
-|-- media/
-|-- static/
-|   |-- css/
-|   |-- images/
-|   `-- js/
-|-- templates/
-|   |-- accounts/
-|   |-- catalog/
-|   |-- core/
-|   |-- includes/
-|   `-- base.html
-|-- theme/
-|-- MetroBoutiqueConnect/
-|-- .gitignore
-|-- manage.py
-|-- README.md
-`-- requirements.txt
-```
-
-## Key Routes
-
-| Route | Description |
+| Route | Page |
 | --- | --- |
-| `/` | Home page |
-| `/about/` | About page |
-| `/store-info/` | Store hours, shipping, returns, and sizing info |
-| `/contact/` | Contact details and enquiry form |
-| `/search/?q=...` | Product search |
-| `/costumes/`, `/wigs/`, `/lingerie/`, `/accessories/`, `/shoes/` | Category landing pages |
-| `/categories/` | All categories overview |
-| `/categories/<slug>/` | Category listing page |
-| `/products/` | Full product catalogue (supports `?category=` and `?q=`) |
-| `/products/<slug>/` | Product detail page |
-| `/accounts/login/` | Customer login |
-| `/accounts/register/` | Customer registration |
-| `/accounts/logout/` | Logout (POST-only) |
-| `/admin/` | Django Admin |
+| `/` | Home |
+| `/about/` | About |
+| `/store-info/` | Store Information |
+| `/contact/` | Contact (with validation) |
+| `/search/?q=...` | Product Search |
+| `/costumes/` | Costumes |
+| `/wigs/` | Wigs |
+| `/lingerie/` | Lingerie |
+| `/accessories/` | Accessories |
+| `/shoes/` | Shoes |
+| `/categories/` | All Categories |
+| `/categories/<slug>/` | Category Listing |
+| `/products/` | Product Catalogue |
+| `/products/<slug>/` | Product Detail |
 
-## Tech Stack
-
-- Python 3.13
-- Django 6.1
-- SQLite
-- Tailwind CSS (storefront styling) + Django Tailwind theme setup
-- HTML, CSS, JavaScript
-- `python-dotenv`
-
-## Local Setup
-
-1. Create and activate a virtual environment:
+## Run Locally
 
 ```powershell
-py -3.13 -m venv venv
 .\venv\Scripts\Activate.ps1
-```
-
-2. Install dependencies:
-
-```powershell
-python -m pip install -r requirements.txt
-```
-
-3. Create a `.env` file in the project root:
-
-```env
-SECRET_KEY=your-local-secret-key
-DEBUG=True
-```
-
-4. Apply migrations and start the server:
-
-```powershell
-python manage.py migrate
 python manage.py runserver
 ```
 
-Open `http://127.0.0.1:8000/` in your browser.
+Open `http://127.0.0.1:8000/`.
 
-## Useful Commands
+## Testing
 
 ```powershell
 python manage.py check
-python manage.py makemigrations
-python manage.py migrate
-python manage.py createsuperuser
-python manage.py test
+python manage.py test -v 2
 ```
 
-## Notes
-
-- Do not commit `.env`, `db.sqlite3`, `venv/`, or private uploads in `media/`. They are excluded via `.gitignore`.
-- Storefront product/category listings currently use `apps/catalog/data.py`. Database models and interactive workflows for cart, wishlist, orders, inventory, promotions, and administration can be layered in cleanly.
+Tested for:
+- All public pages returning `200` for anonymous and logged-in visitors
+- Homepage links, header search, category navigation, mobile toggle, and static images
+- Catalogue filtering, product detail pages, search results (hit, empty, no match), and `404` for unknown slugs
+- Contact form valid submission and invalid/whitespace inputs preserving entered values
+- POST-only logout behavior (`GET /accounts/logout/` returns `405`)
