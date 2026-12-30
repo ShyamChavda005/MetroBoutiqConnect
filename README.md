@@ -1,61 +1,18 @@
-# WEEK 1 – Project Initialization and Django Setup
+# Metro Boutique Connect
 
 GitHub Repository: https://github.com/ShyamChavda005/MetroBoutiqConnect.git
 
-# Metro Boutique Connect
+Metro Boutique Connect is a Django-based fashion boutique web application for browsing fashion collections—costumes, wigs, lingerie, accessories, and shoes—with a responsive storefront layout and modular apps prepared for future e-commerce features.
 
-Metro Boutique Connect is a Django-based fashion boutique project for browsing fashion collections and managing future store operations. The project includes a responsive store website, account registration and login pages, contact-page validation, Django Admin, and modular apps grouped cleanly for the main boutique domains.
+## Features
 
-## Current Features
-
-### Implemented
-
-- Home, About, and Contact pages
-- Boutique collections preview for costumes, wigs, lingerie, accessories, and shoes
-- Reusable responsive base template (`templates/base.html`) with static CSS/JS loading
-- Registration, login, and logout URL routing
-- Django Admin interface
-- Modular Django apps under `apps/`, with catalog modules grouped in `apps/catalog/` (`categories`, `inventory`, `products`, `variants`)
-- Custom `administration` app (separate from Django's built-in `/admin/`)
-- SQLite database setup
-- Tailwind CSS/DaisyUI-ready theme structure
-- Static (`static/`) and media (`media/`) file configuration, including dev media serving when `DEBUG=True`
-- Environment variable configuration via `.env` (`SECRET_KEY` and `DEBUG`) with `.env.example` template
-- `requirements.txt` and `.gitignore` configured to exclude secrets, local environment files, database, virtual environment, and uploaded media
-
-### Project Modules
-
-The commerce modules are currently placeholders returning JSON responses for Week 1 setup:
-
-| Route | Module | Current response |
-| --- | --- | --- |
-| `/` | Core | Home page |
-| `/about/` | Core | About page |
-| `/contact/` | Core | Contact page |
-| `/accounts/login/` | Accounts | Login page |
-| `/accounts/register/` | Accounts | Registration page |
-| `/accounts/logout/` | Accounts | Logout endpoint (POST) |
-| `/administration/` | Administration | Dashboard placeholder |
-| `/cart/` | Cart | Cart placeholder |
-| `/categories/` | Catalog / Categories | Category placeholder |
-| `/inventory/` | Catalog / Inventory | Inventory placeholder |
-| `/orders/` | Orders | Orders placeholder |
-| `/products/` | Catalog / Products | Products placeholder |
-| `/promotions/` | Promotions | Promotions placeholder |
-| `/variants/` | Catalog / Variants | Variants placeholder |
-| `/wishlist/` | Wishlist | Wishlist placeholder |
-| `/admin/` | Django Admin | Built-in administration interface |
-
-## Technology Stack
-
-- Python 3.13
-- Django 6.1
-- SQLite
-- Django Tailwind
-- Tailwind CSS
-- DaisyUI theme sources
-- HTML/CSS/JavaScript
-- python-dotenv
+- **Responsive Storefront:** Two-row desktop/laptop navigation bar, compact mobile search strip, accessible slide-down mobile menu, and multi-column footer.
+- **Public & Category Pages:** Home, About, Store Information, Contact, and dedicated pages for Costumes, Wigs, Lingerie, Accessories, and Shoes.
+- **Catalogue, Product Details & Search:** Categories overview, category listings, full product catalogue with filtering, product detail pages (pricing, sizes, colours, care notes, availability, related items), and product search with empty/no-results states.
+- **Accounts:** Login, registration, and POST-only logout routes.
+- **Contact Form Validation:** Server-side validation with whitespace trimming, email validation, numeric-name check, preserved inputs on error, and success confirmation message.
+- **Modular App Structure:** Organized under `apps/` with catalog modules grouped under `apps/catalog/` and a dedicated `administration` app separate from Django's built-in `/admin/`.
+- **Environment & Media Setup:** Uses `.env` (`SECRET_KEY`, `DEBUG`), SQLite, static studio photography in `static/images/`, and media serving when `DEBUG=True`.
 
 ## Project Structure
 
@@ -66,6 +23,7 @@ MetroBoutique/
 |   |-- administration/
 |   |-- cart/
 |   |-- catalog/
+|   |   |-- data.py
 |   |   |-- categories/
 |   |   |-- inventory/
 |   |   |-- products/
@@ -81,115 +39,88 @@ MetroBoutique/
 |   `-- js/
 |-- templates/
 |   |-- accounts/
-|   `-- core/
+|   |-- catalog/
+|   |-- core/
+|   |-- includes/
+|   `-- base.html
 |-- theme/
-|   |-- static/
-|   |-- static_src/
-|   `-- templates/
 |-- MetroBoutiqueConnect/
-|-- .env.example
 |-- .gitignore
 |-- manage.py
 |-- README.md
 `-- requirements.txt
 ```
 
-## Prerequisites
+## Key Routes
 
-- Python 3.13 or a compatible Python 3 version
-- `pip`
-- A virtual environment tool
+| Route | Description |
+| --- | --- |
+| `/` | Home page |
+| `/about/` | About page |
+| `/store-info/` | Store hours, shipping, returns, and sizing info |
+| `/contact/` | Contact details and enquiry form |
+| `/search/?q=...` | Product search |
+| `/costumes/`, `/wigs/`, `/lingerie/`, `/accessories/`, `/shoes/` | Category landing pages |
+| `/categories/` | All categories overview |
+| `/categories/<slug>/` | Category listing page |
+| `/products/` | Full product catalogue (supports `?category=` and `?q=`) |
+| `/products/<slug>/` | Product detail page |
+| `/accounts/login/` | Customer login |
+| `/accounts/register/` | Customer registration |
+| `/accounts/logout/` | Logout (POST-only) |
+| `/admin/` | Django Admin |
 
-## Installation and Setup
+## Tech Stack
 
-1. Open a terminal in the project directory.
+- Python 3.13
+- Django 6.1
+- SQLite
+- Tailwind CSS (storefront styling) + Django Tailwind theme setup
+- HTML, CSS, JavaScript
+- `python-dotenv`
 
-```powershell
-cd D:\BrainyBeam\Tasks\Task2\MetroBoutique
-```
+## Local Setup
 
-2. Create and activate a virtual environment.
+1. Create and activate a virtual environment:
 
 ```powershell
 py -3.13 -m venv venv
 .\venv\Scripts\Activate.ps1
 ```
 
-If PowerShell prevents virtual environment activation, run:
+2. Install dependencies:
 
 ```powershell
-Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
-.\venv\Scripts\Activate.ps1
-```
-
-3. Install the required packages from `requirements.txt`.
-
-```powershell
-python -m pip install --upgrade pip
 python -m pip install -r requirements.txt
 ```
 
-4. Create a `.env` file from `.env.example` and set a local `SECRET_KEY`.
-
-```powershell
-Copy-Item .env.example .env
-```
-
-5. Apply database migrations.
-
-```powershell
-python manage.py migrate
-```
-
-6. Create an administrator account for Django Admin.
-
-```powershell
-python manage.py createsuperuser
-```
-
-7. Start the development server.
-
-```powershell
-python manage.py runserver
-```
-
-Open `http://127.0.0.1:8000/` in a browser.
-
-## Environment Configuration
-
-The project reads `SECRET_KEY` and `DEBUG` from `.env` through `python-dotenv`. See `.env.example`:
+3. Create a `.env` file in the project root:
 
 ```env
-SECRET_KEY=your-secret-key-here
+SECRET_KEY=your-local-secret-key
 DEBUG=True
 ```
 
-Do not commit a real secret key or `.env` file. `.gitignore` ignores `.env` and `.env.*` (while keeping `.env.example`).
-
-For production, set `DEBUG=False`, configure `ALLOWED_HOSTS`, use a strong secret key, and use a production database.
-
-## Development Commands
+4. Apply migrations and start the server:
 
 ```powershell
-# Check project configuration
-python manage.py check
-
-# Apply migrations
 python manage.py migrate
-
-# Run development server
 python manage.py runserver
-
-# Run tests
-python manage.py test
-
-# Create migration files
-python manage.py makemigrations
-
-# Open Django shell
-python manage.py shell
 ```
 
-## Development Status
+Open `http://127.0.0.1:8000/` in your browser.
 
-This repository completes the Week 1 Django project initialization, configuration, routing, static/media setup, base layout, and smoke tests. Product, category, variant, inventory, cart, wishlist, order, promotion, and administration database models and workflows will be implemented in upcoming weeks.
+## Useful Commands
+
+```powershell
+python manage.py check
+python manage.py makemigrations
+python manage.py migrate
+python manage.py createsuperuser
+python manage.py test
+```
+
+## Notes
+
+- Do not commit `.env`, `db.sqlite3`, `venv/`, or private uploads in `media/`. They are excluded via `.gitignore`.
+- Storefront product/category listings currently use `apps/catalog/data.py`. Database models and interactive workflows for cart, wishlist, orders, inventory, promotions, and administration can be layered in cleanly.
