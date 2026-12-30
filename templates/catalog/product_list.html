@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}Product Catalogue | Metro Boutique Connect{% endblock %}
+
+{% block content %}
+<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 lg:py-16">
+  <div class="flex flex-wrap items-end justify-between gap-6 mb-8 animate-rise">
+    <div>
+      <p class="text-xs uppercase tracking-[0.22em] text-orchid font-semibold mb-2">Storefront</p>
+      <h1 class="font-display text-4xl sm:text-5xl">
+        {% if active_category %}{{ active_category.name }}{% else %}Product catalogue{% endif %}
+      </h1>
+      <p class="mt-3 text-plum/70">
+        {% if active_category %}
+          {{ active_category.tagline }}
+        {% else %}
+          Browse our full edit of costumes, wigs, lingerie, accessories, and shoes.
+        {% endif %}
+      </p>
+    </div>
+
+    <form method="get" action="{% url 'products_index' %}" class="w-full sm:w-auto flex items-center bg-white border border-mist rounded-full px-3 py-1.5 focus-within:border-orchid focus-within:ring-2 focus-within:ring-mist">
+      {% if active_category %}
+        <input type="hidden" name="category" value="{{ active_category.slug }}">
+      {% endif %}
+      <label for="catalogue-search" class="sr-only">Filter catalogue</label>
+      <input id="catalogue-search" type="search" name="q" value="{{ query }}" placeholder="Filter products..." class="w-full sm:w-56 bg-transparent text-sm outline-none px-1">
+      <button type="submit" class="ml-1 rounded-full bg-plum text-white text-xs font-medium px-4 py-1.5 hover:bg-orchid transition">Apply</button>
+    </form>
+  </div>
+
+  <!-- Category filter chips -->
+  <div class="flex flex-wrap gap-2 mb-8">
+    <a href="{% url 'products_index' %}" class="rounded-full px-4 py-1.5 text-sm font-medium border transition {% if not selected_category_slug %}bg-plum text-white border-plum{% else %}bg-white border-mist hover:border-orchid{% endif %}">All ({{ categories|length }} groups)</a>
+    {% for cat in categories %}
+      <a href="{% url 'products_index' %}?category={{ cat.slug }}" class="rounded-full px-4 py-1.5 text-sm font-medium border transition {% if selected_category_slug == cat.slug %}bg-plum text-white border-plum{% else %}bg-white border-mist hover:border-orchid{% endif %}">{{ cat.name }}</a>
+    {% endfor %}
+  </div>
+
+  <p class="text-sm text-plum/65 mb-6">
+    Showing {{ products|length }} item{{ products|length|pluralize }}{% if query %} matching &ldquo;{{ query }}&rdquo;{% endif %}.
+    {% if query or selected_category_slug %}
+      <a href="{% url 'products_index' %}" class="ml-2 text-orchid underline underline-offset-4 hover:text-plum">Clear filters</a>
+    {% endif %}
+  </p>
+
+  {% if products %}
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      {% for product in products %}
+        {% include "includes/product_card.html" with product=product %}
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="bg-white rounded-2xl border border-mist p-10 text-center">
+      <h2 class="font-display text-2xl">No matching products found</h2>
+      <p class="mt-2 text-sm text-plum/70">Try clearing your filters or searching with a broader keyword such as &ldquo;velvet&rdquo;, &ldquo;wig&rdquo;, or &ldquo;boot&rdquo;.</p>
+      <a href="{% url 'products_index' %}" class="mt-6 inline-block rounded-full bg-plum text-white px-6 py-2.5 text-sm font-medium hover:bg-orchid transition">Show full catalogue</a>
+    </div>
+  {% endif %}
+</section>
+{% endblock %}

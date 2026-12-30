@@ -1,41 +1,68 @@
 {% extends "base.html" %}
+{% load static %}
 {% block title %}Home | Metro Boutique Connect{% endblock %}
 
 {% block content %}
-<section class="max-w-6xl mx-auto px-6 py-16 md:py-24 grid md:grid-cols-2 gap-12 items-center">
+<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-20 grid md:grid-cols-2 gap-10 lg:gap-14 items-center">
   <div class="animate-rise">
-    <h1 class="font-display text-5xl md:text-6xl leading-tight">Dress for every side of you</h1>
-    <p class="mt-6 text-lg text-plum/75 max-w-md">Costumes, wigs, lingerie, shoes and accessories. Pick your size and colour, order online and follow it to your door.</p>
-    <div class="mt-8 flex flex-wrap gap-4">
-      <a href="#collections" class="rounded-full bg-plum text-white px-7 py-3 transition hover:bg-orchid hover:-translate-y-0.5">Browse collections</a>
-      <a href="{% url 'about' %}" class="rounded-full border border-plum/30 px-7 py-3 transition hover:border-gold">About our store</a>
+    <p class="text-xs uppercase tracking-[0.22em] text-orchid font-semibold mb-4">Metro Boutique Connect</p>
+    <h1 class="font-display text-4xl sm:text-5xl md:text-6xl leading-tight">Dress for every side of you</h1>
+    <p class="mt-5 text-lg text-plum/75 max-w-md">Costumes, wigs, lingerie, accessories and shoes — thoughtfully curated so you can pick your size and colour, and order with ease.</p>
+    <div class="mt-8 flex flex-wrap gap-3">
+      <a href="{% url 'products_index' %}" class="rounded-full bg-plum text-white px-7 py-3 text-sm font-medium transition hover:bg-orchid hover:-translate-y-0.5">Browse catalogue</a>
+      <a href="{% url 'register' %}" class="rounded-full border border-plum/30 px-7 py-3 text-sm font-medium transition hover:border-gold">Create account</a>
     </div>
+    <p class="mt-5 text-sm text-plum/60">Visiting us in Ahmedabad? <a href="{% url 'store_info' %}" class="underline decoration-gold underline-offset-4 hover:text-plum">See store hours &amp; info</a>.</p>
   </div>
-  <!-- Fitting-room arches: swap the gradients for product photos -->
-  <div class="grid grid-cols-3 gap-4 h-80 md:h-[26rem] items-end" aria-hidden="true">
-    <div class="h-4/5 rounded-t-full bg-gradient-to-b from-mist to-orchid/60 animate-float"></div>
-    <div class="h-full rounded-t-full bg-gradient-to-b from-orchid to-plum ring-1 ring-gold ring-offset-8 ring-offset-porcelain animate-float [animation-delay:1.2s]"></div>
-    <div class="h-3/4 rounded-t-full bg-gradient-to-b from-gold/40 to-mist animate-float [animation-delay:2.4s]"></div>
+  <div class="animate-float rounded-3xl overflow-hidden border border-mist shadow-xl shadow-orchid/10 bg-white">
+    <img src="{% static 'images/hero-boutique.jpg' %}" alt="Metro Boutique Connect curated fashion display" class="w-full h-auto block">
   </div>
 </section>
 
-<section id="collections" class="max-w-6xl mx-auto px-6 py-12 scroll-mt-20">
-  <h2 class="font-display text-3xl mb-8">Shop by collection</h2>
-  <div class="border-t border-mist">
-    <a href="#" class="group flex justify-between items-center border-b border-mist py-6 px-2 transition-all duration-300 hover:bg-mist/50 hover:px-6"><span class="font-display text-3xl">Costumes</span><span class="text-plum/70 group-hover:text-plum">Party, theatre and festive looks</span></a>
-    <a href="#" class="group flex justify-between items-center border-b border-mist py-6 px-2 transition-all duration-300 hover:bg-mist/50 hover:px-6"><span class="font-display text-3xl">Wigs</span><span class="text-plum/70 group-hover:text-plum">Natural shades and bold colours</span></a>
-    <a href="#" class="group flex justify-between items-center border-b border-mist py-6 px-2 transition-all duration-300 hover:bg-mist/50 hover:px-6"><span class="font-display text-3xl">Lingerie</span><span class="text-plum/70 group-hover:text-plum">Comfortable everyday and occasion sets</span></a>
-    <a href="#" class="group flex justify-between items-center border-b border-mist py-6 px-2 transition-all duration-300 hover:bg-mist/50 hover:px-6"><span class="font-display text-3xl">Accessories</span><span class="text-plum/70 group-hover:text-plum">The finishing details</span></a>
-    <a href="#" class="group flex justify-between items-center border-b border-mist py-6 px-2 transition-all duration-300 hover:bg-mist/50 hover:px-6"><span class="font-display text-3xl">Shoes</span><span class="text-plum/70 group-hover:text-plum">Heels, boots and flats</span></a>
+<section id="collections" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 scroll-mt-24">
+  <div class="flex flex-wrap items-end justify-between gap-4 mb-8">
+    <div>
+      <h2 class="font-display text-3xl sm:text-4xl">Shop by collection</h2>
+      <p class="mt-2 text-plum/70">Explore our five signature fashion departments.</p>
+    </div>
+    <a href="{% url 'categories_index' %}" class="text-sm font-medium text-orchid hover:text-plum transition">View all categories &rarr;</a>
+  </div>
+  <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-5">
+    {% for category in categories %}
+      <a href="{% url category.url_name %}" class="group bg-white rounded-2xl border border-mist overflow-hidden flex flex-col transition duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-orchid/10">
+        <div class="aspect-[5/6] bg-mist/30 overflow-hidden">
+          <img src="{% static category.image %}" alt="{{ category.name }}" class="w-full h-full object-cover transition duration-500 group-hover:scale-105">
+        </div>
+        <div class="p-4">
+          <h3 class="font-display text-xl group-hover:text-orchid transition">{{ category.name }}</h3>
+          <p class="mt-1 text-xs text-plum/65">{{ category.tagline }}</p>
+        </div>
+      </a>
+    {% endfor %}
   </div>
 </section>
 
-<section class="max-w-6xl mx-auto px-6 py-12">
+<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+  <div class="flex flex-wrap items-end justify-between gap-4 mb-8">
+    <div>
+      <h2 class="font-display text-3xl sm:text-4xl">Featured highlights</h2>
+      <p class="mt-2 text-plum/70">A quick preview from this season's boutique edit.</p>
+    </div>
+    <a href="{% url 'products_index' %}" class="text-sm font-medium text-orchid hover:text-plum transition">Browse full catalogue &rarr;</a>
+  </div>
+  <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+    {% for product in featured_products %}
+      {% include "includes/product_card.html" with product=product %}
+    {% endfor %}
+  </div>
+</section>
+
+<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
   <h2 class="font-display text-3xl mb-8">How ordering works</h2>
   <ol class="grid md:grid-cols-3 gap-8 list-decimal list-inside marker:text-gold marker:font-display marker:text-2xl">
-    <li class="border-t-2 border-gold/50 pt-4">Choose your item and variant, such as size or colour.</li>
-    <li class="border-t-2 border-gold/50 pt-4">Place your order.</li>
-    <li class="border-t-2 border-gold/50 pt-4">Track your purchase until it arrives.</li>
+    <li class="border-t-2 border-gold/50 pt-4">Browse a collection and pick your favourite style, size, or colour.</li>
+    <li class="border-t-2 border-gold/50 pt-4">Create a customer account to save items and place orders cleanly.</li>
+    <li class="border-t-2 border-gold/50 pt-4">Visit our Ahmedabad boutique or track your order right to your door.</li>
   </ol>
 </section>
 {% endblock %}

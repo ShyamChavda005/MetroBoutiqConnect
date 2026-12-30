@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}Search | Metro Boutique Connect{% endblock %}
+
+{% block content %}
+<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 lg:py-16">
+  <div class="max-w-2xl animate-rise">
+    <p class="text-xs uppercase tracking-[0.22em] text-orchid font-semibold mb-2">Product Search</p>
+    <h1 class="font-display text-4xl sm:text-5xl">Search our boutique</h1>
+
+    <form method="get" action="{% url 'search' %}" role="search" class="mt-6 flex items-center bg-white border border-mist rounded-full px-4 py-2 focus-within:border-orchid focus-within:ring-4 focus-within:ring-mist transition">
+      <label for="page-search" class="sr-only">Search term</label>
+      <input id="page-search" type="search" name="q" value="{{ query }}" placeholder="Try velvet, wig, satin, pearl, or boot..." class="w-full bg-transparent outline-none text-base px-1">
+      <button type="submit" class="ml-2 shrink-0 rounded-full bg-plum text-white px-6 py-2 text-sm font-medium hover:bg-orchid transition">Search</button>
+    </form>
+  </div>
+
+  <div class="mt-10">
+    {% if not query %}
+      <div class="bg-white rounded-2xl border border-mist p-8">
+        <h2 class="font-display text-2xl">Start with a keyword or browse a category</h2>
+        <p class="mt-2 text-sm text-plum/70">Enter a product name, colour, fabric, or category above to search the storefront.</p>
+        <div class="mt-5 flex flex-wrap gap-2.5">
+          {% for cat in categories %}
+            <a href="{% url cat.url_name %}" class="rounded-full border border-mist bg-porcelain px-4 py-1.5 text-sm font-medium hover:border-orchid transition">{{ cat.name }}</a>
+          {% endfor %}
+        </div>
+      </div>
+    {% elif results %}
+      <p class="text-sm text-plum/70 mb-6">Found {{ results|length }} result{{ results|length|pluralize }} for &ldquo;<strong>{{ query }}</strong>&rdquo;.</p>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        {% for product in results %}
+          {% include "includes/product_card.html" with product=product %}
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="bg-white rounded-2xl border border-mist p-8 text-center">
+        <h2 class="font-display text-2xl">No products matched &ldquo;{{ query }}&rdquo;</h2>
+        <p class="mt-2 text-sm text-plum/70">Try another keyword or explore one of our fashion categories below.</p>
+        <div class="mt-6 flex flex-wrap justify-center gap-2.5">
+          <a href="{% url 'products_index' %}" class="rounded-full bg-plum text-white px-5 py-2 text-sm font-medium hover:bg-orchid transition">All products</a>
+          {% for cat in categories %}
+            <a href="{% url cat.url_name %}" class="rounded-full border border-mist bg-porcelain px-4 py-2 text-sm font-medium hover:border-orchid transition">{{ cat.name }}</a>
+          {% endfor %}
+        </div>
+      </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

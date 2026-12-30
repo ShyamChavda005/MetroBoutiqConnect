@@ -1,195 +1,64 @@
-# WEEK 1 – Project Initialization and Django Setup
+# WEEK 2 – Public Website and Fashion Storefront
 
 GitHub Repository: https://github.com/ShyamChavda005/MetroBoutiqConnect.git
 
-# Metro Boutique Connect
+Metro Boutique Connect is a responsive Django fashion storefront built with template inheritance, dedicated public views, category listings, product detail pages, search, and a validated contact form.
 
-Metro Boutique Connect is a Django-based fashion boutique project for browsing fashion collections and managing future store operations. The project includes a responsive store website, account registration and login pages, contact-page validation, Django Admin, and modular apps grouped cleanly for the main boutique domains.
+## Week 2 Features
 
-## Current Features
+- **Responsive Storefront Layout (`templates/base.html`)**
+  - Header with brand mark, primary navigation, product search bar, account links (`Log in`, `Register`, `Log out`), and category navigation strip
+  - Collapsible mobile menu drawer (`static/js/script.js`)
+  - Multi-column footer with shop, store, account, and visit links
+- **Public & Category Pages**
+  - Home, About, Store Information, and Contact pages
+  - Dedicated pages for Costumes, Wigs, Lingerie, Accessories, and Shoes
+- **Product Catalogue & Search**
+  - Categories overview (`/categories/`) and category listing pages (`/categories/<slug>/`)
+  - Full product catalogue (`/products/`) with category filtering and search query support
+  - Product detail pages (`/products/<slug>/`) showing images, pricing, sizes, colours, care notes, availability, and related items
+  - Dedicated search page (`/search/?q=...`) with empty-query and no-results handling
+- **Contact Form Validation**
+  - Handled directly in `apps/core/views.py` with whitespace trimming, numeric name rejection, email validation, minimum message length, preserved inputs on error, and success confirmation message
 
-### Implemented
+## Week 2 Routes
 
-- Home, About, and Contact pages
-- Boutique collections preview for costumes, wigs, lingerie, accessories, and shoes
-- Reusable responsive base template (`templates/base.html`) with static CSS/JS loading
-- Registration, login, and logout URL routing
-- Django Admin interface
-- Modular Django apps under `apps/`, with catalog modules grouped in `apps/catalog/` (`categories`, `inventory`, `products`, `variants`)
-- Custom `administration` app (separate from Django's built-in `/admin/`)
-- SQLite database setup
-- Tailwind CSS/DaisyUI-ready theme structure
-- Static (`static/`) and media (`media/`) file configuration, including dev media serving when `DEBUG=True`
-- Environment variable configuration via `.env` (`SECRET_KEY` and `DEBUG`) with `.env.example` template
-- `requirements.txt` and `.gitignore` configured to exclude secrets, local environment files, database, virtual environment, and uploaded media
+| Route | Page |
+| --- | --- |
+| `/` | Home |
+| `/about/` | About |
+| `/store-info/` | Store Information |
+| `/contact/` | Contact (with validation) |
+| `/search/?q=...` | Product Search |
+| `/costumes/` | Costumes |
+| `/wigs/` | Wigs |
+| `/lingerie/` | Lingerie |
+| `/accessories/` | Accessories |
+| `/shoes/` | Shoes |
+| `/categories/` | All Categories |
+| `/categories/<slug>/` | Category Listing |
+| `/products/` | Product Catalogue |
+| `/products/<slug>/` | Product Detail |
 
-### Project Modules
-
-The commerce modules are currently placeholders returning JSON responses for Week 1 setup:
-
-| Route | Module | Current response |
-| --- | --- | --- |
-| `/` | Core | Home page |
-| `/about/` | Core | About page |
-| `/contact/` | Core | Contact page |
-| `/accounts/login/` | Accounts | Login page |
-| `/accounts/register/` | Accounts | Registration page |
-| `/accounts/logout/` | Accounts | Logout endpoint (POST) |
-| `/administration/` | Administration | Dashboard placeholder |
-| `/cart/` | Cart | Cart placeholder |
-| `/categories/` | Catalog / Categories | Category placeholder |
-| `/inventory/` | Catalog / Inventory | Inventory placeholder |
-| `/orders/` | Orders | Orders placeholder |
-| `/products/` | Catalog / Products | Products placeholder |
-| `/promotions/` | Promotions | Promotions placeholder |
-| `/variants/` | Catalog / Variants | Variants placeholder |
-| `/wishlist/` | Wishlist | Wishlist placeholder |
-| `/admin/` | Django Admin | Built-in administration interface |
-
-## Technology Stack
-
-- Python 3.13
-- Django 6.1
-- SQLite
-- Django Tailwind
-- Tailwind CSS
-- DaisyUI theme sources
-- HTML/CSS/JavaScript
-- python-dotenv
-
-## Project Structure
-
-```text
-MetroBoutique/
-|-- apps/
-|   |-- accounts/
-|   |-- administration/
-|   |-- cart/
-|   |-- catalog/
-|   |   |-- categories/
-|   |   |-- inventory/
-|   |   |-- products/
-|   |   `-- variants/
-|   |-- core/
-|   |-- orders/
-|   |-- promotions/
-|   `-- wishlist/
-|-- media/
-|-- static/
-|   |-- css/
-|   |-- images/
-|   `-- js/
-|-- templates/
-|   |-- accounts/
-|   `-- core/
-|-- theme/
-|   |-- static/
-|   |-- static_src/
-|   `-- templates/
-|-- MetroBoutiqueConnect/
-|-- .env.example
-|-- .gitignore
-|-- manage.py
-|-- README.md
-`-- requirements.txt
-```
-
-## Prerequisites
-
-- Python 3.13 or a compatible Python 3 version
-- `pip`
-- A virtual environment tool
-
-## Installation and Setup
-
-1. Open a terminal in the project directory.
+## Run Locally
 
 ```powershell
-cd D:\BrainyBeam\Tasks\Task2\MetroBoutique
-```
-
-2. Create and activate a virtual environment.
-
-```powershell
-py -3.13 -m venv venv
 .\venv\Scripts\Activate.ps1
-```
-
-If PowerShell prevents virtual environment activation, run:
-
-```powershell
-Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
-.\venv\Scripts\Activate.ps1
-```
-
-3. Install the required packages from `requirements.txt`.
-
-```powershell
-python -m pip install --upgrade pip
-python -m pip install -r requirements.txt
-```
-
-4. Create a `.env` file from `.env.example` and set a local `SECRET_KEY`.
-
-```powershell
-Copy-Item .env.example .env
-```
-
-5. Apply database migrations.
-
-```powershell
-python manage.py migrate
-```
-
-6. Create an administrator account for Django Admin.
-
-```powershell
-python manage.py createsuperuser
-```
-
-7. Start the development server.
-
-```powershell
 python manage.py runserver
 ```
 
-Open `http://127.0.0.1:8000/` in a browser.
+Open `http://127.0.0.1:8000/`.
 
-## Environment Configuration
-
-The project reads `SECRET_KEY` and `DEBUG` from `.env` through `python-dotenv`. See `.env.example`:
-
-```env
-SECRET_KEY=your-secret-key-here
-DEBUG=True
-```
-
-Do not commit a real secret key or `.env` file. `.gitignore` ignores `.env` and `.env.*` (while keeping `.env.example`).
-
-For production, set `DEBUG=False`, configure `ALLOWED_HOSTS`, use a strong secret key, and use a production database.
-
-## Development Commands
+## Testing
 
 ```powershell
-# Check project configuration
 python manage.py check
-
-# Apply migrations
-python manage.py migrate
-
-# Run development server
-python manage.py runserver
-
-# Run tests
-python manage.py test
-
-# Create migration files
-python manage.py makemigrations
-
-# Open Django shell
-python manage.py shell
+python manage.py test -v 2
 ```
 
-## Development Status
-
-This repository completes the Week 1 Django project initialization, configuration, routing, static/media setup, base layout, and smoke tests. Product, category, variant, inventory, cart, wishlist, order, promotion, and administration database models and workflows will be implemented in upcoming weeks.
+Tested for:
+- All public pages returning `200` for anonymous and logged-in visitors
+- Homepage links, header search, category navigation, mobile toggle, and static images
+- Catalogue filtering, product detail pages, search results (hit, empty, no match), and `404` for unknown slugs
+- Contact form valid submission and invalid/whitespace inputs preserving entered values
+- POST-only logout behavior (`GET /accounts/logout/` returns `405`)
