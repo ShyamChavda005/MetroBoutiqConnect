@@ -2,4 +2,4 @@ from django.apps import AppConfig
 
 
 class VariantsConfig(AppConfig):
-    name = 'apps.variants'
+    name = 'apps.catalog.variants'

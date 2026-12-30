@@ -1,3 +1,4 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
 <head>
@@ -18,6 +19,7 @@
     }}}
   </script>
   <style>@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}</style>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
 </head>
 <body class="bg-porcelain text-plum font-sans antialiased min-h-screen flex flex-col">
   <header class="sticky top-0 z-20 bg-porcelain/85 backdrop-blur border-b border-mist">
@@ -56,5 +58,6 @@
       <p class="text-sm">&copy; {% now "Y" %} Metro Boutique Connect. All rights reserved.</p>
     </div>
   </footer>
+  <script src="{% static 'js/script.js' %}"></script>
 </body>
 </html>

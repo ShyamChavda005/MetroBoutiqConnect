@@ -14,20 +14,20 @@ from pathlib import Path
 from dotenv import load_dotenv
 import os
 
-load_dotenv()
-
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
+
+load_dotenv(BASE_DIR / '.env')
 
 
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/6.1/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = os.getenv('django_secret_key', 'your-default-secret-key')
+SECRET_KEY = os.getenv('SECRET_KEY', 'your-default-secret-key')
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = os.getenv("DEBUG", "False") == "True"
 
 ALLOWED_HOSTS = []
 
@@ -47,12 +47,12 @@ INSTALLED_APPS = [
     'apps.accounts',
     'apps.administration',
     'apps.cart',
-    'apps.categories',
-    'apps.inventory',
+    'apps.catalog.categories',
+    'apps.catalog.inventory',
+    'apps.catalog.products',
+    'apps.catalog.variants',
     'apps.orders',
-    'apps.products',
     'apps.promotions',
-    'apps.variants',
     'apps.wishlist',
     'tailwind',
     'theme',
